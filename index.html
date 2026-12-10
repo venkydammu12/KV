@@ -1,0 +1,1301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>KV Freight</title>
+    <meta name="description" content="KV runs air, ocean, road and customs brokerage as one network under one accountable team." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f63ff'/%3E%3Cpath d='M8 8h4v16H8zM13.2 8h3.4l3.4 6.2L23.4 8H27l-5.6 10L27 24h-3.6l-3.4-6-3.4 6h-3.4l5.2-9.4z' fill='%23fff'/%3E%3C/svg%3E" />
+    <script>document.documentElement.classList.add('js-anim');</script>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm3Kz-C8.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/archivo/v25/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLydOxI.woff2" />
+    <style>
+      @font-face {
+        font-family: 'Anton';
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url(https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm3Kz-C8.woff2) format('woff2');
+      }
+      @font-face {
+        font-family: 'Archivo';
+        font-style: normal;
+        font-weight: 400 800;
+        font-display: swap;
+        src: url(https://fonts.gstatic.com/s/archivo/v25/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLydOxI.woff2) format('woff2');
+      }
+      @font-face {
+        font-family: 'JetBrains Mono';
+        font-style: normal;
+        font-weight: 400 500;
+        font-display: swap;
+        src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2) format('woff2');
+      }
+
+      :root {
+        --ink: #111111;
+        --cobalt: #2f63ff;
+        --cobalt-h: #1f4fe0;
+        --muted: #5d6270;
+        --muted2: #6b6f78;
+        --wash: #eef2ff;
+        --peri: #a9bcff;
+        --giantc: #e9e9e9;
+        --hair: #d9dbe0;
+        --uc: 1;
+        --uv: 1;
+        --us: 1;
+        --u: 1;
+        --bandline: 100vh;
+        --edge-px: 100vh;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        background: #fff;
+        color: var(--ink);
+        font-family: 'Archivo', system-ui, sans-serif;
+        overflow-x: clip;
+      }
+      ul { list-style: none; }
+      a { color: inherit; }
+
+      /* entrance guard */
+      .js-anim .ent { opacity: 0; }
+      .js-anim.anim-done .ent { opacity: 1 !important; }
+
+      /* ============ SECTION 1: HERO ============ */
+      .hwrap { position: relative; }
+      .hero {
+        position: relative;
+        background: #fff;
+        height: 100vh;
+        height: 100svh;
+        overflow: hidden;
+        z-index: 1;
+      }
+      html.sticky .hero {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+      }
+      .gwrap { position: absolute; inset: 0; }
+      .gwrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+      .hf {
+        position: absolute;
+        left: 0;
+        width: calc(1440 * var(--uc));
+        height: calc(900 * var(--uc));
+      }
+
+      .logo {
+        position: absolute;
+        left: calc(40 * var(--uc));
+        top: calc(36 * var(--uc));
+        width: calc(71 * var(--uc));
+        display: block;
+      }
+      .logo svg { display: block; width: 100%; height: auto; }
+
+      .vnav {
+        position: absolute;
+        left: calc(218 * var(--uc));
+        top: calc(77 * var(--uc));
+      }
+      .vnav a {
+        display: block;
+        padding: calc(6.1 * var(--uc)) 0;
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-weight: 400;
+        font-size: max(13 * var(--uc), 11px);
+        line-height: 1;
+        letter-spacing: .09em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--ink);
+        transition: color .25s;
+      }
+      .vnav a:hover { color: var(--cobalt); }
+
+      .copy {
+        position: absolute;
+        left: calc(218 * var(--uc));
+        top: calc(294 * var(--uc));
+        width: calc(560 * var(--uc));
+        will-change: opacity, transform;
+      }
+      .ov {
+        font-weight: 700;
+        font-size: max(19.2 * var(--uc), 12px);
+        line-height: 1;
+        letter-spacing: -.005em;
+        text-transform: uppercase;
+        color: var(--cobalt);
+      }
+      .hl {
+        margin-top: calc(7 * var(--uc));
+        font-family: 'Anton', Impact, sans-serif;
+        font-weight: 400;
+        font-size: calc(114.3 * var(--uc));
+        line-height: .953;
+        letter-spacing: -.004em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+      .hl .ln { display: block; white-space: nowrap; will-change: transform, clip-path; }
+      .lede {
+        margin-top: calc(21 * var(--uc));
+        font-size: max(18.2 * var(--uc), 13px);
+        line-height: 1.45;
+        color: var(--muted);
+        max-width: max(418 * var(--uc), 250px);
+      }
+      .btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(15 * var(--uc));
+        margin-top: calc(19 * var(--uc));
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        height: max(40 * var(--uc), 34px);
+        padding: 0 max(25 * var(--uc), 16px);
+        border-radius: 999px;
+        border: 1.3px solid var(--cobalt);
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-weight: 400;
+        font-size: max(12 * var(--uc), 11px);
+        letter-spacing: .09em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: background-color .25s, color .25s;
+      }
+      .btn.fill { background: var(--cobalt); color: #fff; }
+      .btn.fill:hover { background: var(--cobalt-h); border-color: var(--cobalt-h); }
+      .btn.ghost { background: transparent; color: var(--cobalt); }
+      .btn.ghost:hover { background: var(--cobalt); color: #fff; }
+
+      /* ============ HORIZON GLOW ============ */
+      .hz {
+        position: fixed;
+        inset: 0;
+        z-index: 2;
+        pointer-events: none;
+        display: none;
+      }
+
+      /* ============ SECTION 2: STATS ============ */
+      .stats { position: relative; z-index: 3; background: transparent; }
+      .pin {
+        position: sticky;
+        top: min(0px, calc(100vh - 900 * var(--us)));
+        height: calc(900 * var(--us));
+        z-index: 1;
+      }
+      .col {
+        position: relative;
+        margin-top: calc(-900 * var(--us));
+        height: calc((371 + 5 * 166 + 140) * var(--us));
+      }
+      .ph {
+        position: absolute;
+        left: calc(64 * var(--us));
+        top: calc(93 * var(--us));
+        width: calc(440 * var(--us));
+        height: calc(236 * var(--us));
+        overflow: hidden;
+        background: #1d3b44;
+      }
+      .ph i {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261116_131941_31d10ef7-4bff-4a6b-94a7-27e15c950f26.png&w=1200&q=85') 50% 50% / cover no-repeat;
+        will-change: transform;
+      }
+      .big {
+        position: absolute;
+        left: calc(64 * var(--us));
+        top: calc(383 * var(--us));
+        font-family: 'Anton', Impact, sans-serif;
+        font-weight: 400;
+        font-size: calc(105 * var(--us));
+        line-height: 1;
+        letter-spacing: .02em;
+        text-transform: uppercase;
+        color: var(--ink);
+      }
+      .big .ln { display: block; white-space: nowrap; }
+      .intro {
+        position: absolute;
+        left: calc(594 * var(--us));
+        top: calc(117 * var(--us));
+        width: calc(440 * var(--us));
+        font-size: max(17.9 * var(--us), 12.5px);
+        line-height: 1.36;
+        color: var(--muted2);
+      }
+      .intro .p2 { margin-top: calc(24 * var(--us)); }
+      .ilinks {
+        display: flex;
+        gap: calc(26 * var(--us));
+        margin-top: calc(22 * var(--us));
+      }
+      .ilinks a {
+        color: var(--ink);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: .28em;
+        transition: color .25s;
+      }
+      .ilinks a:hover { color: var(--cobalt); }
+      .nums {
+        position: absolute;
+        left: calc(993 * var(--us));
+        top: calc(371 * var(--us));
+        width: calc(384 * var(--us));
+      }
+      .nums li { position: relative; height: calc(166 * var(--us)); --hl: 0; }
+      .nums li.on { --hl: 1; }
+      .nums li::before {
+        content: '';
+        position: absolute;
+        left: 0; right: 0;
+        top: calc(-16 * var(--us));
+        height: 1px;
+        background: var(--hair);
+        transform: scaleX(var(--hl));
+        transform-origin: 0 0;
+        transition: --hl .9s cubic-bezier(.7, 0, .2, 1) .06s;
+      }
+      .nums li:first-child::before { display: none; }
+      .nums .n {
+        display: block;
+        font-family: 'Anton', Impact, sans-serif;
+        font-weight: 400;
+        font-size: calc(82 * var(--us));
+        line-height: 1;
+        color: var(--cobalt);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .nums .c {
+        display: block;
+        margin-top: calc(6 * var(--us));
+        font-size: max(17 * var(--us), 11.5px);
+        color: var(--muted2);
+      }
+
+      /* ============ SECTION 3: SERVICES ============ */
+      .track { position: relative; z-index: 4; background: #fff; }
+      .scene {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100lvh;
+        overflow: hidden;
+        background: linear-gradient(180deg, #fff 0px, #fff var(--bandline), #111 var(--bandline), #111 100%);
+      }
+      .scene video {
+        position: absolute;
+        display: block;
+        object-fit: cover;
+      }
+      .giant {
+        position: absolute;
+        left: 0;
+        top: calc(var(--edge-px) - 264 * var(--u));
+        font-family: 'Anton', Impact, sans-serif;
+        font-weight: 400;
+        font-size: calc(330 * var(--u));
+        line-height: .8;
+        color: var(--giantc);
+        white-space: nowrap;
+        text-transform: uppercase;
+        mix-blend-mode: darken;
+        will-change: transform;
+      }
+      .readout {
+        position: absolute;
+        left: calc(26 * var(--u));
+        top: calc(52 * var(--u));
+        font-family: 'JetBrains Mono', ui-monospace, monospace;
+        font-weight: 400;
+        font-size: calc(10.5 * var(--u));
+        letter-spacing: .06em;
+        color: var(--ink);
+        opacity: 0;
+        transition: opacity .5s;
+      }
+      .scene.settled .readout { opacity: 1; }
+      .band {
+        position: absolute;
+        left: 0; right: 0;
+        top: var(--edge-px);
+        bottom: 0;
+        color: #fff;
+      }
+      .strip {
+        position: absolute;
+        top: calc(76 * var(--u));
+        left: 0;
+        display: flex;
+        gap: calc(120 * var(--u));
+        will-change: transform;
+      }
+      .lead { display: flex; gap: calc(64 * var(--u)); }
+      .lead h3 {
+        font-family: 'Anton', Impact, sans-serif;
+        font-weight: 400;
+        font-size: calc(64 * var(--u));
+        line-height: .98;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: #fff;
+      }
+      .lead h3 .cob { color: var(--cobalt); }
+      .sidecol { width: calc(250 * var(--u)); }
+      .sidecol p {
+        font-size: calc(12 * var(--u));
+        line-height: 1.5;
+        color: rgba(255, 255, 255, .62);
+      }
+      .sidecol p + p { margin-top: 1em; }
+      .card {
+        width: calc(270 * var(--u));
+        padding: 0 calc(30 * var(--u));
+        border-left: 1px solid rgba(255, 255, 255, .12);
+      }
+      .card:first-of-type { border-left: none; }
+      .card .ic { width: calc(38 * var(--u)); height: calc(38 * var(--u)); display: block; }
+      .card .tt {
+        margin-top: calc(22 * var(--u));
+        font-family: 'Anton', Impact, sans-serif;
+        font-weight: 400;
+        font-size: calc(26 * var(--u));
+        line-height: 1.05;
+        text-transform: uppercase;
+        color: transparent;
+      }
+      .card .bd {
+        margin-top: calc(14 * var(--u));
+        font-size: calc(12.4 * var(--u));
+        line-height: 1.5;
+        color: transparent;
+      }
+      .card .tt, .card .bd {
+        background: linear-gradient(90deg,
+          #fff calc(var(--cs, -40%) - 34%),
+          var(--cobalt) calc(var(--cs, -40%) - 6%),
+          transparent calc(var(--cs, -40%) + 26%));
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+      .pillwrap {
+        position: absolute;
+        left: 0; right: 0;
+        bottom: calc(36 * var(--u));
+        display: flex;
+        justify-content: center;
+      }
+      .pill {
+        display: inline-block;
+        padding: calc(11 * var(--u)) calc(22 * var(--u));
+        border: 1px solid rgba(255, 255, 255, .7);
+        border-radius: 999px;
+        font-family: 'Archivo', system-ui, sans-serif;
+        font-weight: 500;
+        font-size: calc(10 * var(--u));
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: #fff;
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity .6s cubic-bezier(.2, .7, .2, 1), transform .6s cubic-bezier(.2, .7, .2, 1);
+      }
+      .scene.settled .pill { opacity: 1; transform: none; }
+
+      /* ============ PORTRAIT ============ */
+      html.m-port .hero {
+        height: auto;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+      }
+      html.m-port .gwrap {
+        position: relative;
+        order: 2;
+        inset: auto;
+        width: 100%;
+        height: 98vw;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(#000 72%, transparent);
+        mask-image: linear-gradient(#000 72%, transparent);
+      }
+      html.m-port .hf {
+        order: 1;
+        position: static;
+        width: auto;
+        height: auto;
+        padding: 22px 22px 0;
+      }
+      html.m-port .logo {
+        position: static;
+        width: 58px;
+        display: inline-block;
+      }
+      html.m-port .vnav {
+        left: auto;
+        right: 22px;
+        top: 20px;
+        display: flex;
+        gap: 14px;
+      }
+      html.m-port .vnav a { font-size: 12px; padding: 4px; }
+      html.m-port .copy {
+        position: static;
+        width: auto;
+        margin-top: clamp(44px, 9vh, 96px);
+      }
+      html.m-port .ov { font-size: 14px; }
+      html.m-port .hl { font-size: min(23vw, 150px); margin-top: 12px; }
+      html.m-port .lede { font-size: 15px; max-width: 420px; margin-top: 20px; }
+      html.m-port .btns { gap: 10px; margin-top: 20px; }
+      html.m-port .btn { height: 40px; padding: 0 20px; font-size: 11px; }
+
+      /* ============ STATS stacked (portrait + short landscape) ============ */
+      html.m-port .stats, html.m-land .stats {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 56px 22px 72px;
+      }
+      html.m-port .pin, html.m-port .col,
+      html.m-land .pin, html.m-land .col {
+        display: contents;
+      }
+      html.m-port .ph, html.m-land .ph {
+        position: static;
+        order: 1;
+        width: 100%;
+        max-width: 620px;
+        height: auto;
+        aspect-ratio: 440 / 236;
+      }
+      html.m-port .intro, html.m-land .intro {
+        position: static;
+        order: 2;
+        width: auto;
+        max-width: 520px;
+        font-size: 15px;
+        margin-top: 28px;
+      }
+      html.m-port .big, html.m-land .big {
+        position: static;
+        order: 3;
+        font-size: min(15.5vw, 120px);
+        margin-top: 48px;
+      }
+      html.m-port .nums, html.m-land .nums {
+        position: static;
+        order: 4;
+        width: 100%;
+        max-width: 620px;
+        margin-top: 44px;
+      }
+      html.m-port .nums li, html.m-land .nums li {
+        height: auto;
+        padding: 18px 0;
+      }
+      html.m-port .nums li::before, html.m-land .nums li::before { top: 0; }
+      html.m-port .nums .n, html.m-land .nums .n { font-size: min(19vw, 100px); }
+      html.m-port .nums .c, html.m-land .nums .c { font-size: 14px; margin-top: 6px; }
+
+      /* ============ SERVICES phone framing ============ */
+      html.m-hp .strip {
+        top: calc(44 * var(--u));
+        gap: calc(56 * var(--u));
+        padding-left: 22px;
+      }
+      html.m-hp .lead { flex-direction: column; gap: calc(24 * var(--u)); }
+      html.m-hp .lead h3 { font-size: calc(46 * var(--u)); white-space: normal; }
+      html.m-hp .sidecol { width: calc(300 * var(--u)); }
+      html.m-hp .sidecol p { font-size: calc(13 * var(--u)); }
+      html.m-hp .card { width: calc(250 * var(--u)); }
+      html.m-hp .card .bd { font-size: calc(13 * var(--u)); }
+      html.m-hp .readout {
+        left: 20px;
+        top: 22px;
+        font-size: 11px;
+      }
+
+      /* ============ SHORT LANDSCAPE services ============ */
+      html.m-land .strip { top: calc(14 * var(--u)); gap: calc(48 * var(--u)); }
+      html.m-land .lead { flex-direction: row; gap: calc(28 * var(--u)); }
+      html.m-land .lead h3 { font-size: calc(34 * var(--u)); white-space: nowrap; }
+      html.m-land .sidecol { width: calc(230 * var(--u)); }
+      html.m-land .sidecol p { font-size: max(12 * var(--u), 10px); }
+      html.m-land .card { width: calc(240 * var(--u)); }
+      html.m-land .card .ic { width: calc(30 * var(--u)); height: calc(30 * var(--u)); }
+      html.m-land .card .tt { font-size: calc(22 * var(--u)); margin-top: calc(12 * var(--u)); }
+      html.m-land .card .bd { font-size: max(12 * var(--u), 10px); }
+      html.m-land .pillwrap { bottom: calc(12 * var(--u)); }
+
+      /* ============ REDUCED MOTION ============ */
+      @media (prefers-reduced-motion: reduce) {
+        .js-anim .ent { opacity: 1 !important; }
+        .nums li { --hl: 1; }
+        .nums li::before { transition: none; }
+        .readout, .pill { transition: none; }
+        .pill { opacity: 1; transform: none; }
+        .readout { opacity: 1; }
+      }
+    </style>
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+  </head>
+  <body>
+
+    <div class="hwrap" id="hwrap">
+      <section class="hero" id="top">
+        <div class="gwrap" id="gwrap"><canvas id="globe"></canvas></div>
+        <div class="hf" id="hf">
+          <a class="logo ent" href="#top" aria-label="KV home">
+            <svg viewBox="0 0 71 31" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path fill="#111111" d="M0 0h9.4v11.4L18.4 0h4.6L12.6 14.2 23.2 31h-4.9L9.4 16.4V31H0z"/>
+              <path fill="#111111" d="M32.4 0h5l12.6 23.6L62.6 0h4.8L54.8 31h-4.9z"/>
+            </svg>
+          </a>
+          <ul class="vnav" id="vnav">
+            <li><a class="ent" href="#about">ABOUT</a></li>
+            <li><a class="ent" href="#services">SERVICES</a></li>
+          </ul>
+          <div class="copy" id="copy">
+            <p class="ov ent">ONE NETWORK</p>
+            <h1 class="hl" id="hl">
+              <span class="ln ent">EVERY LEG</span>
+              <span class="ln ent">OF THE</span>
+              <span class="ln ent">ROUTE</span>
+            </h1>
+            <p class="lede ent">Air, ocean, road and customs brokerage, run as one network under one accountable team.</p>
+            <div class="btns ent" id="btns">
+              <a class="btn fill" href="#about">GET A QUOTE</a>
+              <a class="btn ghost" href="#services">OUR SERVICES</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="hz" id="hz" aria-hidden="true"></div>
+
+    <section class="stats" id="about">
+      <div class="pin">
+        <div class="ph ent" id="ph"><i></i></div>
+        <h2 class="big" id="big">
+          <span class="ln ent">WE MOVE</span>
+          <span class="ln ent">FREIGHT.</span>
+          <span class="ln ent">WE OWN</span>
+          <span class="ln ent">THE OUTCOME.</span>
+        </h2>
+      </div>
+      <div class="col">
+        <div class="intro ent" id="intro">
+          <p>With every service under one roof, your supply chain moves the way your business demands.</p>
+          <p class="p2">From ocean to air, road to rail, we bring together global reach, local expertise and technology-driven solutions to keep your cargo moving.</p>
+          <div class="ilinks">
+            <a href="#services">Our services</a>
+            <a href="#top">Our network</a>
+          </div>
+        </div>
+        <ul class="nums" id="nums">
+          <li class="ent"><span class="n ent" data-count="2500" data-suffix="+" data-thin="1">2&#8201;500+</span><span class="c">Shipments per month</span></li>
+          <li class="ent"><span class="n ent" data-count="98.2" data-dec="1" data-suffix="%">98.2%</span><span class="c">On-time delivery rate</span></li>
+          <li class="ent"><span class="n ent" data-count="8" data-suffix="+">8+</span><span class="c">Years in operation</span></li>
+          <li class="ent"><span class="n ent" data-count="60" data-suffix="+">60+</span><span class="c">Countries on our network</span></li>
+          <li class="ent"><span class="n ent">24/7</span><span class="c">Live shipment tracking</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="track" id="services">
+      <div class="scene" id="scene">
+        <video id="clip" muted playsinline preload="auto"
+          poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/2307e4bf-be39-42b4-b579-e168aeccabf0.jpg">
+          <source media="(min-width: 901px)" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/409763c0-95f4-49d3-a601-dc564d55072b.mp4" type="video/mp4" />
+          <source media="(max-width: 900px)" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b3718419-7a0a-478d-bfb0-0ff8bef7f3f7.mp4" type="video/mp4" />
+        </video>
+        <div class="giant" id="giant">OUR SERVICES</div>
+        <div class="readout" id="readout">00 KM/H</div>
+        <div class="band">
+          <div class="strip" id="strip">
+            <div class="lead">
+              <h3>EVERYTHING YOUR<br />FREIGHT NEEDS.<br /><span class="cob">UNDER ONE GROUP.</span></h3>
+              <div class="sidecol">
+                <p>From air to sea, from customs clearance to the last mile, we bring decades of practice to every freight discipline.</p>
+                <p>One integrated network means one partner, one point of contact and full visibility from origin to destination.</p>
+              </div>
+            </div>
+            <div class="card">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 2 11 13" /><path d="M22 2 15 22l-4-9-9-4 20-7z" />
+              </svg>
+              <div class="tt">AIR<br />FREIGHT</div>
+              <div class="bd">Express, priority and deferred options across global lanes, booked and tracked end to end.</div>
+            </div>
+            <div class="card">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 15V9h10v6" /><path d="M9.5 9V6.5h5V9" /><path d="M4 15h16l-2 4H6l-2-4z" /><path d="M2 20.5c1.7-1.4 3.3-1.4 5 0s3.3 1.4 5 0 3.3-1.4 5 0 3.3 1.4 5 0" />
+              </svg>
+              <div class="tt">OCEAN<br />FREIGHT</div>
+              <div class="bd">FCL and LCL sailings on every major trade lane, with carrier choice based on cost and transit time.</div>
+            </div>
+            <div class="card">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-6z" /><path d="M14 2v6h6" /><path d="m9 14.5 2.2 2.2 4.3-4.7" />
+              </svg>
+              <div class="tt">CUSTOMS<br />BROKERAGE</div>
+              <div class="bd">Licensed in-house brokers for classification, duties and inspections, so goods clear first time.</div>
+            </div>
+            <div class="card">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21V9.5L12 4l9 5.5V21" /><path d="M3 21h18" /><path d="M8 21v-7h8v7" />
+              </svg>
+              <div class="tt">WAREHOUSING<br />AND 3PL</div>
+              <div class="bd">Bonded and general storage, pick and pack, and distribution that plugs straight into transport.</div>
+            </div>
+            <div class="card">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v7" /><path d="M12 9a3.5 3.5 0 1 0 3.5 3.5" /><path d="M8 17h8v5H8z" />
+              </svg>
+              <div class="tt">PROJECT<br />CARGO</div>
+              <div class="bd">Oversized and heavy-lift moves, engineered, permitted and escorted from factory to foundation.</div>
+            </div>
+          </div>
+        </div>
+        <div class="pillwrap"><a class="pill" href="#services">OUR SERVICES</a></div>
+      </div>
+    </section>
+
+    <script type="application/json" id="landdots">[-717,-546,-688,-546,-731,-529,-731,-512,-704,-512,-717,-495,-691,-495,691,-495,-735,-478,-710,-478,-685,-478,-735,-461,-710,-461,-686,-461,1690,-461,-739,-444,-715,-444,-691,-444,-668,-444,1693,-444,-738,-427,-715,-427,-692,-427,-669,-427,1454,-427,1477,-427,1731,-427,-731,-410,-709,-410,-686,-410,-664,-410,-641,-410,1451,-410,1474,-410,-724,-393,-702,-393,-680,-393,-659,-393,-637,-393,1756,-393,-729,-376,-707,-376,-686,-376,-664,-376,-643,-376,-621,-376,-600,-376,-579,-376,1414,-376,1436,-376,1457,-376,1479,-376,1757,-376,-722,-359,-701,-359,-680,-359,-659,-359,-638,-359,-617,-359,-597,-359,-576,-359,1371,-359,1413,-359,1434,-359,1455,-359,1476,-359,1497,-359,-699,-342,-679,-342,-658,-342,-638,-342,-617,-342,-597,-342,-576,-342,-555,-342,206,-342,1152,-342,1173,-342,1193,-342,1358,-342,1378,-342,1399,-342,1419,-342,1440,-342,1461,-342,1481,-342,1502,-342,-704,-325,-684,-325,-664,-325,-644,-325,-623,-325,-603,-325,-583,-325,-563,-325,-543,-325,201,-325,221,-325,241,-325,261,-325,282,-325,1166,-325,1187,-325,1207,-325,1227,-325,1247,-325,1347,-325,1368,-325,1388,-325,1408,-325,1428,-325,1448,-325,1468,-325,1488,-325,1508,-325,-702,-308,-682,-308,-663,-308,-643,-308,-623,-308,-603,-308,-584,-308,-564,-308,-544,-308,-524,-308,188,-308,208,-308,227,-308,247,-308,267,-308,287,-308,1157,-308,1177,-308,1197,-308,1216,-308,1236,-308,1256,-308,1276,-308,1296,-308,1315,-308,1335,-308,1355,-308,1375,-308,1395,-308,1414,-308,1434,-308,1454,-308,1474,-308,1493,-308,1513,-308,-710,-291,-691,-291,-671,-291,-652,-291,-632,-291,-613,-291,-594,-291,-574,-291,-555,-291,-535,-291,-516,-291,-496,-291,185,-291,204,-291,224,-291,243,-291,263,-291,282,-291,302,-291,1158,-291,1177,-291,1197,-291,1216,-291,1236,-291,1255,-291,1275,-291,1294,-291,1314,-291,1333,-291,1352,-291,1372,-291,1391,-291,1411,-291,1430,-291,1450,-291,1469,-291,1489,-291,1508,-291,1528,-291,-699,-274,-680,-274,-661,-274,-641,-274,-622,-274,-603,-274,-584,-274,-565,-274,-546,-274,-527,-274,-507,-274,-488,-274,163,-274,182,-274,201,-274,220,-274,239,-274,259,-274,278,-274,297,-274,316,-274,1159,-274,1178,-274,1197,-274,1216,-274,1235,-274,1254,-274,1273,-274,1293,-274,1312,-274,1331,-274,1350,-274,1369,-274,1388,-274,1407,-274,1427,-274,1446,-274,1465,-274,1484,-274,1503,-274,1522,-274,-707,-257,-688,-257,-669,-257,-650,-257,-631,-257,-613,-257,-594,-257,-575,-257,-556,-257,-537,-257,-518,-257,-499,-257,160,-257,179,-257,198,-257,217,-257,236,-257,254,-257,273,-257,292,-257,311,-257,1159,-257,1178,-257,1197,-257,1216,-257,1235,-257,1253,-257,1272,-257,1291,-257,1310,-257,1329,-257,1348,-257,1366,-257,1385,-257,1404,-257,1423,-257,1442,-257,1461,-257,1480,-257,1498,-257,1517,-257,-690,-240,-672,-240,-653,-240,-634,-240,-616,-240,-597,-240,-578,-240,-560,-240,-541,-240,-522,-240,-504,-240,-485,-240,-466,-240,149,-240,168,-240,187,-240,205,-240,224,-240,242,-240,261,-240,280,-240,298,-240,317,-240,336,-240,354,-240,448,-240,466,-240,1138,-240,1156,-240,1175,-240,1194,-240,1212,-240,1231,-240,1250,-240,1268,-240,1287,-240,1306,-240,1324,-240,1343,-240,1362,-240,1380,-240,1399,-240,1418,-240,1436,-240,1455,-240,1474,-240,1492,-240,1511,-240,-689,-223,-670,-223,-652,-223,-634,-223,-615,-223,-597,-223,-579,-223,-560,-223,-542,-223,-523,-223,-505,-223,-487,-223,-468,-223,-450,-223,-432,-223,156,-223,174,-223,193,-223,211,-223,230,-223,248,-223,266,-223,285,-223,303,-223,321,-223,340,-223,450,-223,468,-223,1148,-223,1166,-223,1185,-223,1203,-223,1221,-223,1240,-223,1258,-223,1277,-223,1295,-223,1313,-223,1332,-223,1350,-223,1368,-223,1387,-223,1405,-223,1423,-223,1442,-223,1460,-223,1479,-223,-691,-206,-673,-206,-655,-206,-636,-206,-618,-206,-600,-206,-582,-206,-564,-206,-545,-206,-527,-206,-509,-206,-491,-206,-473,-206,-455,-206,-436,-206,-418,-206,145,-206,164,-206,182,-206,200,-206,218,-206,236,-206,255,-206,273,-206,291,-206,309,-206,327,-206,345,-206,455,-206,473,-206,1182,-206,1200,-206,1218,-206,1236,-206,1255,-206,1273,-206,1291,-206,1309,-206,1327,-206,1345,-206,1364,-206,1382,-206,1400,-206,1418,-206,1436,-206,1455,-206,1473,-206,-693,-189,-675,-189,-657,-189,-639,-189,-621,-189,-603,-189,-585,-189,-567,-189,-549,-189,-531,-189,-513,-189,-495,-189,-477,-189,-459,-189,-441,-189,-423,-189,-405,-189,135,-189,153,-189,171,-189,189,-189,207,-189,225,-189,243,-189,261,-189,279,-189,297,-189,315,-189,333,-189,351,-189,459,-189,477,-189,1233,-189,1251,-189,1269,-189,1287,-189,1305,-189,1323,-189,1341,-189,1359,-189,1377,-189,1395,-189,1413,-189,1431,-189,1449,-189,-713,-172,-695,-172,-677,-172,-659,-172,-642,-172,-624,-172,-606,-172,-588,-172,-570,-172,-552,-172,-535,-172,-517,-172,-499,-172,-481,-172,-463,-172,-446,-172,-428,-172,-410,-172,-392,-172,125,-172,143,-172,160,-172,178,-172,196,-172,214,-172,232,-172,250,-172,267,-172,285,-172,303,-172,321,-172,339,-172,356,-172,374,-172,446,-172,463,-172,481,-172,1230,-172,1248,-172,1265,-172,1283,-172,1301,-172,1319,-172,1337,-172,1354,-172,1372,-172,1390,-172,1426,-172,1444,-172,-732,-155,-715,-155,-697,-155,-679,-155,-662,-155,-644,-155,-626,-155,-609,-155,-591,-155,-574,-155,-556,-155,-538,-155,-521,-155,-503,-155,-485,-155,-468,-155,-450,-155,-432,-155,-415,-155,-397,-155,132,-155,150,-155,168,-155,185,-155,203,-155,221,-155,238,-155,256,-155,274,-155,291,-155,309,-155,326,-155,344,-155,362,-155,379,-155,397,-155,468,-155,485,-155,503,-155,1262,-155,1279,-155,1297,-155,1315,-155,1332,-155,1350,-155,1421,-155,1438,-155,1668,-155,-760,-138,-743,-138,-725,-138,-708,-138,-690,-138,-673,-138,-655,-138,-638,-138,-620,-138,-603,-138,-585,-138,-568,-138,-550,-138,-533,-138,-516,-138,-498,-138,-481,-138,-463,-138,-446,-138,-428,-138,-411,-138,-393,-138,131,-138,149,-138,166,-138,183,-138,201,-138,218,-138,236,-138,253,-138,271,-138,288,-138,306,-138,323,-138,341,-138,358,-138,376,-138,393,-138,481,-138,498,-138,1302,-138,1319,-138,1337,-138,1354,-138,1424,-138,-757,-121,-739,-121,-722,-121,-704,-121,-687,-121,-670,-121,-652,-121,-635,-121,-617,-121,-600,-121,-583,-121,-565,-121,-548,-121,-530,-121,-513,-121,-496,-121,-478,-121,-461,-121,-443,-121,-426,-121,-409,-121,-391,-121,148,-121,165,-121,183,-121,200,-121,217,-121,235,-121,252,-121,270,-121,287,-121,304,-121,322,-121,339,-121,357,-121,374,-121,391,-121,1313,-121,1330,-121,1348,-121,1365,-121,-770,-104,-753,-104,-736,-104,-718,-104,-701,-104,-684,-104,-666,-104,-649,-104,-632,-104,-614,-104,-597,-104,-580,-104,-562,-104,-545,-104,-528,-104,-511,-104,-493,-104,-476,-104,-459,-104,-441,-104,-424,-104,-407,-104,-389,-104,-372,-104,147,-104,164,-104,182,-104,199,-104,216,-104,234,-104,251,-104,268,-104,286,-104,303,-104,320,-104,338,-104,355,-104,372,-104,389,-104,-784,-87,-767,-87,-749,-87,-732,-87,-715,-87,-698,-87,-680,-87,-663,-87,-646,-87,-629,-87,-611,-87,-594,-87,-577,-87,-560,-87,-543,-87,-525,-87,-508,-87,-491,-87,-474,-87,-456,-87,-439,-87,-422,-87,-405,-87,-388,-87,-370,-87,-353,-87,146,-87,164,-87,181,-87,198,-87,215,-87,233,-87,250,-87,267,-87,284,-87,301,-87,319,-87,336,-87,353,-87,370,-87,388,-87,1145,-87,1163,-87,1214,-87,1266,-87,1421,-87,1473,-87,-797,-70,-780,-70,-763,-70,-746,-70,-729,-70,-711,-70,-694,-70,-677,-70,-660,-70,-643,-70,-626,-70,-609,-70,-591,-70,-574,-70,-557,-70,-540,-70,-523,-70,-506,-70,-489,-70,-471,-70,-454,-70,-437,-70,-420,-70,-403,-70,-386,-70,-369,-70,-351,-70,129,-70,146,-70,163,-70,180,-70,197,-70,214,-70,231,-70,249,-70,266,-70,283,-70,300,-70,317,-70,334,-70,351,-70,369,-70,386,-70,1071,-70,1089,-70,1106,-70,1123,-70,1140,-70,1397,-70,1414,-70,1431,-70,1449,-70,1466,-70,1569,-70,-802,-53,-785,-53,-768,-53,-751,-53,-734,-53,-717,-53,-700,-53,-682,-53,-665,-53,-648,-53,-631,-53,-614,-53,-597,-53,-580,-53,-563,-53,-546,-53,-529,-53,-512,-53,-495,-53,-478,-53,-461,-53,-444,-53,-427,-53,-409,-53,-392,-53,-375,-53,-358,-53,136,-53,154,-53,171,-53,188,-53,205,-53,222,-53,239,-53,256,-53,273,-53,290,-53,307,-53,324,-53,341,-53,358,-53,375,-53,1041,-53,1058,-53,1194,-53,1228,-53,1382,-53,1399,-53,1416,-53,1433,-53,1450,-53,1518,-53,-802,-36,-785,-36,-768,-36,-751,-36,-734,-36,-717,-36,-700,-36,-682,-36,-665,-36,-648,-36,-631,-36,-614,-36,-597,-36,-580,-36,-563,-36,-546,-36,-529,-36,-512,-36,-495,-36,-478,-36,-461,-36,-444,-36,-427,-36,-409,-36,-392,-36,119,-36,136,-36,154,-36,171,-36,188,-36,205,-36,222,-36,239,-36,256,-36,273,-36,290,-36,307,-36,324,-36,341,-36,358,-36,375,-36,392,-36,1024,-36,1041,-36,1058,-36,1211,-36,1263,-36,1331,-36,1348,-36,1365,-36,1382,-36,1399,-36,1416,-36,1433,-36,-807,-19,-790,-19,-773,-19,-756,-19,-739,-19,-722,-19,-705,-19,-688,-19,-671,-19,-654,-19,-637,-19,-620,-19,-603,-19,-586,-19,-569,-19,-552,-19,-535,-19,-518,-19,-501,-19,-484,-19,-467,-19,-450,-19,93,-19,110,-19,127,-19,144,-19,161,-19,178,-19,195,-19,212,-19,229,-19,246,-19,263,-19,280,-19,297,-19,314,-19,331,-19,348,-19,365,-19,382,-19,399,-19,1010,-19,1027,-19,1044,-19,1061,-19,1112,-19,1129,-19,1146,-19,1163,-19,1197,-19,1248,-19,1299,-19,1333,-19,1384,-19,-790,-2,-773,-2,-756,-2,-739,-2,-722,-2,-705,-2,-688,-2,-671,-2,-654,-2,-637,-2,-620,-2,-603,-2,-586,-2,-569,-2,-552,-2,-535,-2,-518,-2,-501,-2,93,-2,110,-2,127,-2,144,-2,161,-2,178,-2,195,-2,212,-2,229,-2,246,-2,263,-2,280,-2,297,-2,314,-2,331,-2,348,-2,365,-2,382,-2,399,-2,416,-2,1010,-2,1027,-2,1095,-2,1112,-2,1129,-2,1146,-2,1163,-2,-781,15,-764,15,-747,15,-730,15,-713,15,-696,15,-679,15,-662,15,-645,15,-628,15,-611,15,-594,15,-577,15,-560,15,-543,15,-526,15,-509,15,102,15,119,15,136,15,153,15,170,15,187,15,204,15,221,15,238,15,255,15,272,15,289,15,306,15,323,15,340,15,357,15,374,15,391,15,408,15,425,15,442,15,1002,15,1019,15,1036,15,1104,15,1121,15,1138,15,1155,15,1172,15,-759,32,-742,32,-725,32,-708,32,-691,32,-674,32,-657,32,-640,32,-623,32,-606,32,-589,32,-572,32,-555,32,-537,32,-520,32,111,32,128,32,145,32,162,32,179,32,196,32,213,32,230,32,247,32,264,32,282,32,299,32,316,32,333,32,350,32,367,32,384,32,401,32,418,32,435,32,452,32,981,32,1015,32,1032,32,1135,32,1152,32,1169,32,-759,49,-742,49,-725,49,-708,49,-691,49,-674,49,-657,49,-640,49,-623,49,-606,49,-589,49,-572,49,-555,49,-537,49,-77,49,60,49,77,49,94,49,111,49,128,49,145,49,162,49,179,49,196,49,213,49,230,49,247,49,264,49,282,49,299,49,316,49,333,49,350,49,367,49,384,49,401,49,418,49,435,49,452,49,469,49,964,49,1015,49,1032,49,1152,49,1169,49,-763,66,-746,66,-729,66,-711,66,-694,66,-677,66,-660,66,-643,66,-626,66,-609,66,-591,66,-94,66,-77,66,-60,66,-43,66,-26,66,-9,66,9,66,26,66,43,66,60,66,77,66,94,66,111,66,129,66,146,66,163,66,180,66,197,66,214,66,231,66,249,66,266,66,283,66,300,66,317,66,334,66,351,66,369,66,386,66,403,66,420,66,437,66,454,66,471,66,489,66,814,66,1003,66,1243,66,-823,83,-806,83,-789,83,-771,83,-754,83,-737,83,-720,83,-703,83,-686,83,-669,83,-651,83,-634,83,-617,83,-600,83,-120,83,-103,83,-86,83,-69,83,-51,83,-34,83,-17,83,0,83,17,83,34,83,51,83,69,83,86,83,103,83,120,83,137,83,154,83,171,83,189,83,206,83,223,83,240,83,257,83,274,83,291,83,309,83,326,83,343,83,360,83,377,83,394,83,411,83,429,83,446,83,463,83,480,83,497,83,771,83,806,83,994,83,1234,83,1251,83,-853,100,-835,100,-749,100,-732,100,-698,100,-680,100,-663,100,-646,100,-629,100,-129,100,-112,100,-95,100,-78,100,-60,100,-43,100,-26,100,-9,100,9,100,26,100,43,100,60,100,78,100,95,100,112,100,129,100,146,100,164,100,181,100,198,100,215,100,233,100,250,100,267,100,284,100,301,100,319,100,336,100,353,100,370,100,388,100,405,100,422,100,439,100,456,100,474,100,491,100,508,100,767,100,784,100,990,100,1059,100,1232,100,-861,117,-843,117,-722,117,-148,117,-130,117,-113,117,-96,117,-78,117,-61,117,-43,117,-26,117,-9,117,9,117,26,117,43,117,61,117,78,117,96,117,113,117,130,117,148,117,165,117,183,117,200,117,217,117,235,117,252,117,270,117,287,117,304,117,322,117,339,117,357,117,374,117,391,117,409,117,426,117,757,117,774,117,791,117,983,117,1035,117,1052,117,1070,117,1087,117,-883,134,-865,134,-848,134,-149,134,-131,134,-114,134,-96,134,-79,134,-61,134,-44,134,-26,134,-9,134,9,134,26,134,44,134,61,134,79,134,96,134,114,134,131,134,149,134,166,134,183,134,201,134,218,134,236,134,253,134,271,134,288,134,306,134,323,134,341,134,358,134,376,134,393,134,411,134,446,134,760,134,778,134,795,134,987,134,1022,134,1040,134,1057,134,1075,134,1092,134,1232,134,-918,151,-900,151,-882,151,-865,151,-847,151,-159,151,-141,151,-124,151,-106,151,-88,151,-71,151,-53,151,-35,151,-18,151,0,151,18,151,35,151,53,151,71,151,88,151,106,151,124,151,141,151,159,151,176,151,194,151,212,151,229,151,247,151,265,151,282,151,300,151,318,151,335,151,353,151,371,151,388,151,441,151,459,151,476,151,494,151,741,151,759,151,776,151,794,151,988,151,1006,151,1024,151,1041,151,1059,151,1076,151,-993,168,-975,168,-958,168,-940,168,-922,168,-904,168,-887,168,-160,168,-142,168,-124,168,-106,168,-89,168,-71,168,-53,168,-35,168,-18,168,0,168,18,168,35,168,53,168,71,168,89,168,106,168,124,168,142,168,160,168,177,168,195,168,213,168,231,168,248,168,266,168,284,168,301,168,319,168,337,168,355,168,372,168,390,168,443,168,461,168,479,168,497,168,514,168,532,168,745,168,763,168,780,168,798,168,816,168,958,168,975,168,993,168,1011,168,1029,168,1046,168,1064,168,1206,168,1224,168,-1030,185,-1012,185,-994,185,-976,185,-958,185,-922,185,-904,185,-887,185,-779,185,-743,185,-725,185,-707,185,-690,185,-152,185,-134,185,-116,185,-99,185,-81,185,-63,185,-45,185,-27,185,-9,185,9,185,27,185,45,185,63,185,81,185,99,185,116,185,134,185,152,185,170,185,188,185,206,185,224,185,242,185,260,185,278,185,296,185,313,185,331,185,349,185,367,185,421,185,439,185,457,185,475,185,493,185,510,185,528,185,546,185,564,185,743,185,761,185,779,185,797,185,815,185,833,185,958,185,976,185,994,185,1012,185,1030,185,1048,185,1209,185,-1049,202,-1031,202,-1013,202,-995,202,-977,202,-905,202,-886,202,-760,202,-742,202,-145,202,-127,202,-109,202,-90,202,-72,202,-54,202,-36,202,-18,202,0,202,18,202,36,202,54,202,72,202,90,202,109,202,127,202,145,202,163,202,181,202,199,202,217,202,235,202,253,202,271,202,289,202,308,202,326,202,344,202,362,202,416,202,434,202,452,202,470,202,488,202,507,202,525,202,543,202,561,202,742,202,760,202,778,202,796,202,814,202,832,202,850,202,941,202,959,202,977,202,995,202,1013,202,1031,202,1049,202,-1047,219,-1029,219,-1010,219,-992,219,-845,219,-790,219,-165,219,-147,219,-129,219,-110,219,-92,219,-73,219,-55,219,-37,219,-18,219,0,219,18,219,37,219,55,219,73,219,92,219,110,219,129,219,147,219,165,219,184,219,202,219,220,219,239,219,257,219,276,219,294,219,312,219,331,219,349,219,367,219,404,219,422,219,441,219,459,219,478,219,496,219,514,219,533,219,551,219,569,219,588,219,698,219,716,219,735,219,753,219,771,219,790,219,808,219,827,219,845,219,863,219,882,219,937,219,955,219,973,219,992,219,1010,219,1029,219,1047,219,1065,219,1084,219,1102,219,1120,219,-1067,236,-1048,236,-1030,236,-1011,236,-993,236,-158,236,-139,236,-121,236,-102,236,-84,236,-65,236,-46,236,-28,236,-9,236,9,236,28,236,46,236,65,236,84,236,102,236,121,236,139,236,158,236,176,236,195,236,213,236,232,236,251,236,269,236,288,236,306,236,325,236,343,236,399,236,418,236,436,236,455,236,473,236,492,236,510,236,529,236,547,236,566,236,585,236,696,236,714,236,733,236,752,236,770,236,789,236,807,236,826,236,844,236,863,236,881,236,900,236,919,236,937,236,956,236,974,236,993,236,1011,236,1030,236,1048,236,1067,236,1086,236,1104,236,1123,236,1141,236,1160,236,-1112,253,-1074,253,-1055,253,-1037,253,-1018,253,-999,253,-980,253,-132,253,-113,253,-94,253,-75,253,-57,253,-38,253,-19,253,0,253,19,253,38,253,57,253,75,253,94,253,113,253,132,253,151,253,170,253,188,253,207,253,226,253,245,253,264,253,283,253,302,253,320,253,339,253,377,253,396,253,415,253,434,253,452,253,471,253,490,253,509,253,622,253,679,253,697,253,716,253,735,253,754,253,773,253,792,253,810,253,829,253,848,253,867,253,886,253,905,253,924,253,942,253,961,253,980,253,999,253,1018,253,1037,253,1055,253,1074,253,1093,253,1112,253,1131,253,1150,253,1169,253,1187,253,-1124,270,-1086,270,-1067,270,-1048,270,-1029,270,-1010,270,-990,270,-819,270,-133,270,-114,270,-95,270,-76,270,-57,270,-38,270,-19,270,0,270,19,270,38,270,57,270,76,270,95,270,114,270,133,270,152,270,171,270,190,270,210,270,229,270,248,270,267,270,286,270,305,270,324,270,362,270,381,270,400,270,419,270,438,270,457,270,476,270,495,270,552,270,571,270,590,270,610,270,629,270,648,270,667,270,686,270,705,270,724,270,743,270,762,270,781,270,800,270,819,270,838,270,857,270,876,270,895,270,914,270,933,270,952,270,971,270,990,270,1010,270,1029,270,1048,270,1067,270,1086,270,1105,270,1124,270,1143,270,1162,270,1181,270,1200,270,-1132,287,-1113,287,-1094,287,-1074,287,-1055,287,-1035,287,-1016,287,-997,287,-977,287,-958,287,-823,287,-106,287,-87,287,-68,287,-48,287,-29,287,-10,287,10,287,29,287,48,287,68,287,87,287,106,287,126,287,145,287,165,287,184,287,203,287,223,287,242,287,261,287,281,287,300,287,319,287,339,287,358,287,377,287,397,287,416,287,435,287,455,287,474,287,513,287,532,287,552,287,571,287,590,287,610,287,629,287,648,287,668,287,687,287,706,287,726,287,745,287,765,287,784,287,803,287,823,287,842,287,861,287,881,287,900,287,919,287,939,287,958,287,977,287,997,287,1016,287,1035,287,1055,287,1074,287,1094,287,1113,287,1132,287,1152,287,1171,287,1190,287,1210,287,-1151,304,-1111,304,-1092,304,-1072,304,-1052,304,-1033,304,-1013,304,-993,304,-974,304,-954,304,-934,304,-915,304,-895,304,-875,304,-856,304,-836,304,-816,304,-89,304,-69,304,-49,304,-30,304,-10,304,10,304,30,304,49,304,69,304,89,304,108,304,128,304,148,304,167,304,187,304,207,304,226,304,246,304,266,304,285,304,305,304,325,304,344,304,364,304,384,304,403,304,423,304,443,304,462,304,482,304,502,304,521,304,541,304,561,304,580,304,600,304,620,304,639,304,659,304,679,304,698,304,718,304,738,304,757,304,777,304,797,304,816,304,836,304,856,304,875,304,895,304,915,304,934,304,954,304,974,304,993,304,1013,304,1033,304,1052,304,1072,304,1092,304,1111,304,1131,304,1151,304,1170,304,1190,304,-1166,321,-1146,321,-1126,321,-1106,321,-1086,321,-1066,321,-1046,321,-1026,321,-1006,321,-985,321,-965,321,-945,321,-925,321,-905,321,-885,321,-865,321,-845,321,-825,321,-80,321,-60,321,-40,321,-20,321,0,321,20,321,40,321,60,321,80,321,101,321,121,321,141,321,201,321,221,321,362,321,382,321,402,321,422,321,442,321,463,321,483,321,503,321,523,321,543,321,563,321,583,321,603,321,623,321,644,321,664,321,684,321,704,321,724,321,744,321,764,321,784,321,804,321,825,321,845,321,865,321,885,321,905,321,925,321,945,321,965,321,985,321,1006,321,1026,321,1046,321,1066,321,1086,321,1106,321,1126,321,1146,321,1166,321,1187,321,1207,321,1307,321,-1176,338,-1156,338,-1135,338,-1115,338,-1094,338,-1074,338,-1053,338,-1033,338,-1013,338,-992,338,-972,338,-951,338,-931,338,-910,338,-890,338,-869,338,-849,338,-828,338,-808,338,-788,338,-72,338,-51,338,-31,338,-10,338,10,338,31,338,51,338,72,338,92,338,358,338,378,338,399,338,419,338,440,338,460,338,481,338,501,338,522,338,542,338,562,338,583,338,603,338,624,338,644,338,665,338,685,338,706,338,726,338,747,338,767,338,788,338,808,338,828,338,849,338,869,338,890,338,910,338,931,338,951,338,972,338,992,338,1013,338,1033,338,1053,338,1074,338,1094,338,1115,338,1135,338,1156,338,1176,338,1197,338,1340,338,1360,338,-1193,355,-1172,355,-1151,355,-1130,355,-1109,355,-1088,355,-1067,355,-1047,355,-1026,355,-1005,355,-984,355,-963,355,-942,355,-921,355,-900,355,-879,355,-858,355,-837,355,-816,355,-795,355,-774,355,0,355,21,355,42,355,63,355,84,355,105,355,272,355,377,355,398,355,419,355,440,355,460,355,481,355,502,355,523,355,544,355,565,355,586,355,607,355,628,355,649,355,670,355,691,355,712,355,733,355,753,355,774,355,795,355,816,355,837,355,858,355,879,355,900,355,921,355,942,355,963,355,984,355,1005,355,1026,355,1047,355,1067,355,1088,355,1109,355,1130,355,1151,355,1172,355,1193,355,1277,355,1340,355,1360,355,1381,355,1402,355,-1214,372,-1193,372,-1172,372,-1150,372,-1129,372,-1108,372,-1086,372,-1065,372,-1044,372,-1022,372,-1001,372,-980,372,-959,372,-937,372,-916,372,-895,372,-873,372,-852,372,-831,372,-809,372,-788,372,-85,372,-64,372,-43,372,-21,372,149,372,277,372,298,372,320,372,341,372,362,372,383,372,405,372,426,372,447,372,469,372,490,372,554,372,575,372,596,372,618,372,639,372,660,372,682,372,703,372,724,372,746,372,767,372,788,372,809,372,831,372,852,372,873,372,895,372,916,372,937,372,959,372,980,372,1001,372,1022,372,1044,372,1065,372,1086,372,1108,372,1129,372,1150,372,1172,372,1214,372,1278,372,1385,372,1406,372,-1233,389,-1211,389,-1189,389,-1167,389,-1145,389,-1124,389,-1102,389,-1080,389,-1058,389,-1036,389,-1015,389,-993,389,-971,389,-949,389,-927,389,-905,389,-884,389,-862,389,-840,389,-818,389,-796,389,-775,389,-753,389,-76,389,-55,389,-33,389,-11,389,164,389,273,389,295,389,316,389,338,389,360,389,382,389,404,389,425,389,447,389,469,389,556,389,578,389,600,389,622,389,644,389,665,389,687,389,709,389,731,389,753,389,775,389,796,389,818,389,840,389,862,389,884,389,905,389,927,389,949,389,971,389,993,389,1015,389,1036,389,1058,389,1080,389,1102,389,1124,389,1145,389,1167,389,1255,389,1276,389,1407,389,-1241,406,-1219,406,-1196,406,-1174,406,-1152,406,-1129,406,-1107,406,-1084,406,-1062,406,-1040,406,-1017,406,-995,406,-973,406,-950,406,-928,406,-906,406,-883,406,-861,406,-839,406,-816,406,-794,406,-771,406,-749,406,-78,406,-56,406,-34,406,-11,406,168,406,212,406,235,406,302,406,324,406,347,406,369,406,391,406,414,406,436,406,458,406,481,406,548,406,570,406,593,406,615,406,637,406,660,406,682,406,704,406,727,406,749,406,771,406,794,406,816,406,839,406,861,406,883,406,906,406,928,406,950,406,973,406,995,406,1017,406,1040,406,1062,406,1084,406,1107,406,1129,406,1152,406,1174,406,1196,406,1241,406,1263,406,1286,406,-1227,423,-1204,423,-1181,423,-1158,423,-1135,423,-1112,423,-1089,423,-1066,423,-1043,423,-1020,423,-997,423,-975,423,-952,423,-929,423,-906,423,-883,423,-860,423,-837,423,-814,423,-791,423,-768,423,-745,423,-722,423,-80,423,-57,423,-34,423,-11,423,11,423,126,423,195,423,218,423,241,423,264,423,424,423,447,423,470,423,539,423,562,423,585,423,608,423,631,423,654,423,676,423,699,423,722,423,745,423,768,423,791,423,814,423,837,423,860,423,883,423,906,423,929,423,952,423,975,423,997,423,1020,423,1043,423,1066,423,1089,423,1112,423,1135,423,1158,423,1181,423,1204,423,1227,423,1250,423,1273,423,1296,423,1433,423,-1220,440,-1196,440,-1172,440,-1149,440,-1125,440,-1101,440,-1078,440,-1054,440,-1030,440,-1007,440,-983,440,-959,440,-936,440,-912,440,-888,440,-864,440,-841,440,-817,440,-793,440,-770,440,-746,440,-722,440,-699,440,-651,440,-12,440,12,440,36,440,59,440,107,440,154,440,178,440,201,440,225,440,249,440,272,440,414,440,438,440,462,440,509,440,533,440,557,440,580,440,604,440,628,440,651,440,675,440,699,440,722,440,746,440,770,440,793,440,817,440,841,440,864,440,888,440,912,440,936,440,959,440,983,440,1007,440,1030,440,1054,440,1078,440,1101,440,1125,440,1149,440,1172,440,1196,440,1220,440,1243,440,1267,440,1291,440,1314,440,1338,440,1433,440,-1216,457,-1192,457,-1168,457,-1143,457,-1119,457,-1095,457,-1070,457,-1046,457,-1022,457,-997,457,-973,457,-949,457,-924,457,-900,457,-876,457,-851,457,-827,457,-803,457,-778,457,-754,457,-730,457,-705,457,-681,457,-657,457,-632,457,-608,457,0,457,24,457,49,457,73,457,97,457,122,457,146,457,170,457,195,457,219,457,243,457,268,457,292,457,341,457,389,457,414,457,438,457,462,457,535,457,559,457,584,457,608,457,632,457,657,457,681,457,705,457,730,457,754,457,778,457,803,457,827,457,851,457,876,457,900,457,924,457,949,457,973,457,997,457,1022,457,1046,457,1070,457,1095,457,1119,457,1143,457,1168,457,1192,457,1216,457,1241,457,1265,457,1289,457,1314,457,1338,457,1362,457,-1234,474,-1208,474,-1183,474,-1158,474,-1133,474,-1108,474,-1083,474,-1057,474,-1032,474,-1007,474,-982,474,-957,474,-931,474,-906,474,-881,474,-856,474,-831,474,-806,474,-780,474,-755,474,-730,474,-705,474,-680,474,-655,474,-529,474,0,474,25,474,50,474,76,474,101,474,126,474,151,474,176,474,201,474,227,474,252,474,277,474,302,474,327,474,352,474,378,474,403,474,428,474,453,474,478,474,503,474,529,474,554,474,579,474,604,474,629,474,655,474,680,474,705,474,730,474,755,474,780,474,806,474,831,474,856,474,881,474,906,474,931,474,957,474,982,474,1007,474,1032,474,1057,474,1083,474,1108,474,1133,474,1158,474,1183,474,1208,474,1234,474,1259,474,1284,474,1309,474,1334,474,1359,474,1385,474,-1256,491,-1230,491,-1204,491,-1178,491,-1153,491,-1127,491,-1101,491,-1075,491,-1049,491,-1023,491,-997,491,-971,491,-945,491,-919,491,-894,491,-868,491,-842,491,-816,491,-790,491,-764,491,-738,491,-712,491,-686,491,-660,491,-557,491,-13,491,13,491,39,491,65,491,91,491,117,491,142,491,168,491,194,491,220,491,246,491,272,491,298,491,324,491,350,491,376,491,401,491,427,491,453,491,479,491,505,491,531,491,557,491,583,491,609,491,635,491,660,491,686,491,712,491,738,491,764,491,790,491,816,491,842,491,868,491,894,491,919,491,945,491,971,491,997,491,1023,491,1049,491,1075,491,1101,491,1127,491,1153,491,1178,491,1204,491,1230,491,1256,491,1282,491,1308,491,1334,491,1360,491,1386,491,-1263,508,-1236,508,-1209,508,-1182,508,-1155,508,-1128,508,-1101,508,-1075,508,-1048,508,-1021,508,-994,508,-967,508,-940,508,-913,508,-887,508,-860,508,-833,508,-806,508,-779,508,-752,508,-725,508,-699,508,-672,508,-645,508,-618,508,-564,508,-27,508,0,508,27,508,54,508,81,508,107,508,134,508,161,508,188,508,215,508,242,508,269,508,296,508,322,508,349,508,376,508,403,508,430,508,457,508,484,508,510,508,537,508,564,508,591,508,618,508,645,508,672,508,699,508,725,508,752,508,779,508,806,508,833,508,860,508,887,508,913,508,940,508,967,508,994,508,1021,508,1048,508,1075,508,1101,508,1128,508,1155,508,1182,508,1209,508,1236,508,1263,508,1290,508,1316,508,1343,508,1370,508,1397,508,1424,508,-1284,525,-1256,525,-1228,525,-1200,525,-1172,525,-1144,525,-1116,525,-1088,525,-1060,525,-1033,525,-1005,525,-977,525,-949,525,-921,525,-893,525,-865,525,-837,525,-781,525,-753,525,-726,525,-698,525,-670,525,-642,525,-614,525,-586,525,-84,525,-28,525,0,525,56,525,84,525,112,525,140,525,167,525,195,525,223,525,251,525,279,525,307,525,335,525,363,525,391,525,419,525,447,525,474,525,502,525,530,525,558,525,586,525,614,525,642,525,670,525,698,525,726,525,753,525,781,525,809,525,837,525,865,525,893,525,921,525,949,525,977,525,1005,525,1033,525,1060,525,1088,525,1116,525,1144,525,1172,525,1200,525,1228,525,1256,525,1284,525,1312,525,1340,525,1367,525,1395,525,1423,525,-1292,542,-1263,542,-1234,542,-1205,542,-1176,542,-1147,542,-1118,542,-1089,542,-1060,542,-1031,542,-1002,542,-973,542,-944,542,-915,542,-885,542,-856,542,-827,542,-769,542,-740,542,-711,542,-682,542,-653,542,-624,542,-595,542,-73,542,-15,542,102,542,131,542,160,542,189,542,218,542,247,542,276,542,305,542,334,542,363,542,392,542,421,542,450,542,479,542,508,542,537,542,566,542,595,542,624,542,653,542,682,542,711,542,740,542,769,542,798,542,827,542,856,542,885,542,915,542,944,542,973,542,1002,542,1031,542,1060,542,1089,542,1118,542,1147,542,1176,542,1205,542,1234,542,1263,542,1292,542,1321,542,1350,542,1582,542,-1286,559,-1255,559,-1225,559,-1195,559,-1165,559,-1134,559,-1104,559,-1074,559,-1044,559,-1013,559,-983,559,-953,559,-923,559,-892,559,-741,559,-711,559,-681,559,-650,559,-620,559,-45,559,106,559,136,559,227,559,257,559,287,559,318,559,348,559,378,559,408,559,439,559,469,559,499,559,529,559,560,559,590,559,620,559,650,559,681,559,711,559,741,559,771,559,802,559,832,559,862,559,892,559,923,559,953,559,983,559,1013,559,1044,559,1074,559,1104,559,1134,559,1165,559,1195,559,1225,559,1255,559,1286,559,1316,559,1346,559,1558,559,1588,559,1618,559,-1561,576,-1529,576,-1306,576,-1274,576,-1242,576,-1211,576,-1179,576,-1147,576,-1115,576,-1083,576,-1051,576,-1019,576,-988,576,-956,576,-765,576,-733,576,-701,576,-669,576,-637,576,-64,576,-32,576,127,576,159,576,223,576,255,576,287,576,319,576,350,576,382,576,414,576,446,576,478,576,510,576,542,576,573,576,605,576,637,576,669,576,701,576,733,576,765,576,796,576,828,576,860,576,892,576,924,576,956,576,988,576,1019,576,1051,576,1083,576,1115,576,1147,576,1179,576,1211,576,1242,576,1274,576,1306,576,1338,576,1370,576,1593,576,1625,576,-1617,593,-1583,593,-1550,593,-1517,593,-1383,593,-1350,593,-1317,593,-1283,593,-1250,593,-1217,593,-1183,593,-1150,593,-1117,593,-1083,593,-1050,593,-1017,593,-983,593,-950,593,-750,593,-717,593,-650,593,83,593,117,593,150,593,183,593,250,593,283,593,317,593,350,593,383,593,417,593,450,593,483,593,517,593,550,593,583,593,617,593,650,593,683,593,717,593,750,593,783,593,817,593,850,593,883,593,917,593,950,593,983,593,1017,593,1050,593,1083,593,1117,593,1150,593,1183,593,1217,593,1250,593,1283,593,1317,593,1350,593,1383,593,1417,593,1550,593,1617,593,-1625,610,-1590,610,-1555,610,-1520,610,-1485,610,-1450,610,-1416,610,-1381,610,-1346,610,-1311,610,-1276,610,-1241,610,-1206,610,-1171,610,-1136,610,-1101,610,-1066,610,-1031,610,-996,610,-961,610,-751,610,-717,610,-472,610,-437,610,52,610,87,610,122,610,157,610,227,610,262,610,297,610,332,610,367,610,402,610,437,610,472,610,507,610,542,610,577,610,612,610,647,610,682,610,717,610,751,610,786,610,821,610,856,610,891,610,926,610,961,610,996,610,1031,610,1066,610,1101,610,1136,610,1171,610,1206,610,1241,610,1276,610,1311,610,1346,610,1381,610,1416,610,1450,610,1485,610,1520,610,1555,610,1660,610,1695,610,-1633,627,-1596,627,-1559,627,-1522,627,-1485,627,-1447,627,-1410,627,-1373,627,-1336,627,-1299,627,-1262,627,-1225,627,-1188,627,-1151,627,-1113,627,-1076,627,-1039,627,-1002,627,-965,627,-928,627,-705,627,-482,627,-445,627,111,627,148,627,223,627,260,627,297,627,334,627,371,627,408,627,445,627,482,627,520,627,557,627,594,627,631,627,668,627,705,627,742,627,779,627,816,627,854,627,891,627,928,627,965,627,1002,627,1039,627,1076,627,1113,627,1151,627,1188,627,1225,627,1262,627,1299,627,1336,627,1373,627,1410,627,1447,627,1485,627,1522,627,1559,627,1596,627,1633,627,1670,627,1707,627,1744,627,1781,627,-1585,644,-1546,644,-1507,644,-1467,644,-1428,644,-1389,644,-1350,644,-1311,644,-1272,644,-1233,644,-1193,644,-1154,644,-1115,644,-1076,644,-1037,644,-998,644,-959,644,-920,644,-880,644,-841,644,-763,644,-724,644,-685,644,-489,644,-450,644,-411,644,-215,644,-176,644,137,644,176,644,254,644,293,644,333,644,411,644,450,644,489,644,528,644,567,644,607,644,646,644,685,644,724,644,763,644,802,644,841,644,880,644,920,644,959,644,998,644,1037,644,1076,644,1115,644,1154,644,1193,644,1233,644,1272,644,1311,644,1350,644,1389,644,1428,644,1467,644,1507,644,1546,644,1585,644,1624,644,1663,644,1702,644,1741,644,-1695,661,-1653,661,-1612,661,-1570,661,-1528,661,-1486,661,-1444,661,-1402,661,-1360,661,-1319,661,-1277,661,-1235,661,-1193,661,-1151,661,-1109,661,-1067,661,-1026,661,-984,661,-942,661,-900,661,-858,661,-816,661,-774,661,-733,661,-691,661,-649,661,-607,661,-565,661,-523,661,-481,661,-440,661,-398,661,-356,661,-314,661,-272,661,-230,661,-188,661,-147,661,-105,661,-63,661,-21,661,21,661,63,661,105,661,356,661,398,661,440,661,-1755,678,-1710,678,-1665,678,-1620,678,-1575,678,-1530,678,-1485,678,-1440,678,-1395,678,-1350,678,-1305,678,-1260,678,-1215,678,-1170,678,-1125,678,-1080,678,-1035,678,-990,678,-945,678,-900,678,-855,678,-810,678,-765,678,-720,678,-675,678,-630,678,-585,678,-540,678,-495,678,-450,678,-405,678,-360,678,-315,678,-270,678,-225,678,-180,678,-135,678,-90,678,-45,678,0,678,45,678,90,678,135,678,405,678,-1605,695,-1557,695,-1508,695,-1459,695,-1411,695,-1265,695,-1216,695,-1119,695,-1070,695,-973,695,-924,695,-730,695,-535,695,-486,695,-438,695,-389,695,-341,695,-292,695,-243,695,195,695,243,695,292,695,632,695,681,695,778,695,827,695,876,695,924,695,973,695,1022,695,1070,695,1119,695,1168,695,1216,695,1265,695,1314,695,1362,695,1411,695,1459,695,1508,695,1557,695,1605,695,1654,695,1751,695,-1747,712,-1694,712,-1641,712,-1588,712,-1535,712,-1482,712,-1429,712,-1376,712,-1324,712,-1271,712,-1218,712,-1165,712,-1112,712,-1059,712,-1006,712,-953,712,-900,712,-847,712,-794,712,-741,712,-688,712,-635,712,-582,712,-529,712,-476,712,-424,712,-371,712,-318,712,-265,712,-212,712,-159,712,-106,712,-53,712,0,712,53,712,106,712,159,712,212,712,265,712,318,712,371,712,424,712,476,712,529,712,582,712,635,712,688,712,741,712,794,712,847,712,900,712,953,712,1006,712,1059,712,1112,712,1165,712,1218,712,1271,712,1324,712,1376,712,1429,712,1482,712,1535,712,1588,712,1641,712,1694,712,1747,712,-1190,729,-1132,729,-1074,729,-1016,729,-842,729,-784,729,-494,729,-435,729,-377,729,-319,729,-261,729,552,729,842,729,900,729,958,729,1016,729,1074,729,1132,729,1190,729,1248,729,-1125,746,-868,746,-804,746,-546,746,-482,746,-418,746,-354,746,-289,746,-225,746,868,746,932,746,996,746,1061,746,-1224,763,-1152,763,-648,763,-576,763,-504,763,-432,763,-360,763,-288,763,-216,763,648,763,1008,763,1080,763,-1145,780,-818,780,-655,780,-573,780,-491,780,-409,780,-327,780,-245,780,164,780,-900,797,-805,797,-616,797,-521,797,-426,797,-332,797,-237,797,237,797,995,797]</script>
+
+    <script>
+    (function () {
+      'use strict';
+      var doc = document.documentElement;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var rec = new URLSearchParams(location.search).has('rec');
+      var RAD = Math.PI / 180, TAU = Math.PI * 2;
+      function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+      function easeInOutQuad(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+      function bez(x1, y1, x2, y2) {
+        var cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+        var cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+        return function (x) {
+          var t = x, i, e, d;
+          for (i = 0; i < 8; i++) {
+            e = ((ax * t + bx) * t + cx) * t - x;
+            d = (3 * ax * t + 2 * bx) * t + cx;
+            if (Math.abs(e) < 1e-6 || d === 0) break;
+            t -= e / d;
+          }
+          t = clamp(t, 0, 1);
+          return ((ay * t + by) * t + cy) * t;
+        };
+      }
+
+      if (window.CSS && CSS.registerProperty) {
+        try {
+          CSS.registerProperty({ name: '--hl', syntax: '<number>', inherits: true, initialValue: '1' });
+        } catch (e) {}
+      }
+
+      /* ---------- land dots ---------- */
+      var dots = [];
+      try {
+        var raw = JSON.parse(document.getElementById('landdots').textContent);
+        for (var i = 0; i < raw.length; i += 2) {
+          var lon = raw[i] / 10 * RAD, lat = raw[i + 1] / 10 * RAD, cl = Math.cos(lat);
+          dots.push([cl * Math.sin(lon), Math.sin(lat), cl * Math.cos(lon)]);
+        }
+      } catch (e) {}
+
+      /* ---------- cities and route arcs ---------- */
+      function vec(latD, lonD) {
+        var la = latD * RAD, lo = lonD * RAD, c = Math.cos(la);
+        return [c * Math.sin(lo), Math.sin(la), c * Math.cos(lo)];
+      }
+      var ROT = vec(51.92, 4.48), LAG = vec(6.45, 3.39), SAN = vec(-23.96, -46.33);
+      var CITIES = [
+        { v: ROT, name: 'ROTTERDAM' },
+        { v: LAG, name: 'LAGOS' },
+        { v: SAN, name: 'SANTOS' }
+      ];
+      function arcPoints(a, b) {
+        var d = clamp(a[0] * b[0] + a[1] * b[1] + a[2] * b[2], -1, 1);
+        var w = Math.acos(d), sw = Math.sin(w), pts = [];
+        for (var i = 0; i < 57; i++) {
+          var t = i / 56, p;
+          if (sw < 1e-6) { p = [a[0], a[1], a[2]]; }
+          else {
+            var k1 = Math.sin((1 - t) * w) / sw, k2 = Math.sin(t * w) / sw;
+            p = [a[0] * k1 + b[0] * k2, a[1] * k1 + b[1] * k2, a[2] * k1 + b[2] * k2];
+          }
+          var lift = 1 + (0.07 + 0.42 * w / Math.PI) * Math.sin(Math.PI * t);
+          pts.push([p[0] * lift, p[1] * lift, p[2] * lift]);
+        }
+        return pts;
+      }
+      var ARCS = [arcPoints(ROT, SAN), arcPoints(ROT, LAG), arcPoints(LAG, SAN)];
+
+      /* ---------- elements ---------- */
+      var hwrap = document.getElementById('hwrap');
+      var hero = document.getElementById('top');
+      var gwrap = document.getElementById('gwrap');
+      var canvas = document.getElementById('globe');
+      var ctx = canvas.getContext('2d');
+      var hf = document.getElementById('hf');
+      var logo = document.querySelector('.logo');
+      var vnav = document.getElementById('vnav');
+      var copy = document.getElementById('copy');
+      var hlines = Array.prototype.slice.call(document.querySelectorAll('#hl .ln'));
+      var hz = document.getElementById('hz');
+      var ph = document.getElementById('ph');
+      var intro = document.getElementById('intro');
+      var bigLines = Array.prototype.slice.call(document.querySelectorAll('#big .ln'));
+      var numsLis = Array.prototype.slice.call(document.querySelectorAll('#nums li'));
+      var nums = document.getElementById('nums');
+      var track = document.getElementById('services');
+      var scene = document.getElementById('scene');
+      var video = document.getElementById('clip');
+      var giantEl = document.getElementById('giant');
+      var strip = document.getElementById('strip');
+      var readout = document.getElementById('readout');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+
+      video.muted = true;
+
+      /* ---------- layout state ---------- */
+      var vw = 0, vh = 0, uc = 1, uv = 1, us = 1, u = 1;
+      var mport = false, mland = false, mhp = false, stickyMode = false;
+      var heroH = 0, wrapHpx = 0, cw = 0, ch = 0;
+      var A = 2.4, Avh = 0, Bvh = 0, trackTop = 0, stripW = 0, giantW = 0;
+      var globeOn = true, heroLoaded = false;
+
+      function measure() {
+        vw = doc.clientWidth;
+        vh = doc.clientHeight;
+        mport = vw <= vh;
+        mland = !mport && vh < 500;
+        mhp = mport || mland || vw < 768;
+        stickyMode = !mport && !mland;
+        doc.classList.toggle('m-port', mport);
+        doc.classList.toggle('m-land', mland);
+        doc.classList.toggle('m-hp', mhp);
+        doc.classList.toggle('sticky', stickyMode);
+
+        uc = mland ? Math.min(vw / 1440, Math.max(vh / 900, 0.6)) : Math.min(vw / 1440, vh / 900);
+        uv = Math.max(vw / 1440, vh / 900);
+        us = vw / 1440;
+        u = mhp ? (mland ? vh / 430 : Math.min(vw / 430, 1.4)) : Math.min(vw / 1440, vh / 960);
+        var st = doc.style;
+        st.setProperty('--uc', uc);
+        st.setProperty('--uv', uv);
+        st.setProperty('--us', us);
+        st.setProperty('--u', u);
+
+        if (mland) {
+          var cb = copy.getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
+          hero.style.height = Math.max(vh, 900 * uc, cb + 28) + 'px';
+        } else {
+          hero.style.height = '';
+        }
+        heroH = hero.offsetHeight;
+
+        if (!mport) hf.style.top = Math.max(0, (heroH - 900 * uc) / 2) + 'px';
+        else hf.style.top = '';
+
+        wrapHpx = stickyMode ? 1.65 * vh : Math.max(1.65 * vh, heroH + 0.12 * vh);
+        hwrap.style.height = Math.round(wrapHpx) + 'px';
+
+        stripW = strip.scrollWidth;
+        giantW = giantEl.scrollWidth;
+        Bvh = (stripW + 0.45 * vw) / vw * 1.1 * vh;
+        Avh = A * vh;
+        track.style.height = Math.round((1 + A + (Bvh / vh)) * vh) + 'px';
+        trackTop = track.offsetTop;
+
+        var cwid, chei, cl, ct;
+        if (!mhp) {
+          var s = Math.max(vw / 1920, vh / 1080);
+          cwid = 1920 * s; chei = 1080 * s;
+          cl = (vw - cwid) / 2; ct = (vh - chei) / 2;
+        } else {
+          cwid = 1.55 * vw; chei = cwid * 1080 / 1920;
+          cl = 0.4 * vw - 0.4 * cwid;
+          ct = 0.36 * vh - 0.448 * chei;
+        }
+        video.style.left = cl + 'px';
+        video.style.top = ct + 'px';
+        video.style.width = cwid + 'px';
+        video.style.height = chei + 'px';
+        scene.style.setProperty('--edge-px', (ct + 0.448 * chei) + 'px');
+        scene.style.setProperty('--bandline', (ct + 0.9 * chei) + 'px');
+
+        var w = mport ? gwrap.clientWidth : vw;
+        var h = mport ? gwrap.clientHeight : heroH;
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cw = w; ch = h;
+      }
+
+      /* ---------- globe ---------- */
+      var T0 = performance.now();
+      function drawGlobe(nowMs) {
+        if (!ctx || cw === 0) return;
+        var now = (nowMs - T0) / 1000;
+        var up = mport ? 1.25 * vw / 800 : uv;
+        var fx = vw - 1440 * up;
+        var fy = mport ? (16 - 130 * up) : Math.min(0, (heroH - 900 * up) / 2);
+        var cx = fx + 1166 * up, cy = fy + 530 * up, R = 400 * up;
+        var fade = reduce ? 1 : 1 - Math.pow(1 - clamp(now / 1.1, 0, 1), 3);
+        var viewLon = reduce ? -10 * RAD : (-10 - now * 2.4) * RAD;
+        var tilt = 9 * RAD;
+        var cosL = Math.cos(viewLon), sinL = Math.sin(viewLon);
+        var cosT = Math.cos(tilt), sinT = Math.sin(tilt);
+
+        ctx.clearRect(0, 0, cw, ch);
+        ctx.save();
+        ctx.globalAlpha = fade;
+
+        // 1. haze and rim glow
+        var g1 = ctx.createRadialGradient(cx - .05 * R, cy + .08 * R, .9 * R, cx - .05 * R, cy + .08 * R, 1.5 * R);
+        g1.addColorStop(0, 'rgba(47,99,255,.55)');
+        g1.addColorStop(.12, 'rgba(90,128,255,.32)');
+        g1.addColorStop(.4, 'rgba(169,188,255,.16)');
+        g1.addColorStop(1, 'rgba(238,242,255,0)');
+        ctx.fillStyle = g1;
+        ctx.fillRect(0, 0, cw, ch);
+
+        // 2. sphere body
+        var g2 = ctx.createRadialGradient(cx + .3 * R, cy - .42 * R, .05 * R, cx + .1 * R, cy - .15 * R, 1.25 * R);
+        g2.addColorStop(0, '#ffffff');
+        g2.addColorStop(.55, '#f6f8ff');
+        g2.addColorStop(.85, '#e8eeff');
+        g2.addColorStop(1, '#d5dfff');
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, TAU);
+        ctx.fillStyle = g2;
+        ctx.fill();
+
+        // 3. inner shading, clipped
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, TAU);
+        ctx.clip();
+        var g3 = ctx.createRadialGradient(cx, cy, .8 * R, cx, cy, R);
+        g3.addColorStop(0, 'rgba(47,99,255,0)');
+        g3.addColorStop(.75, 'rgba(47,99,255,.10)');
+        g3.addColorStop(1, 'rgba(47,99,255,.42)');
+        ctx.fillStyle = g3;
+        ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+        var g4 = ctx.createLinearGradient(cx - .8 * R, cy + .8 * R, cx + .2 * R, cy - .2 * R);
+        g4.addColorStop(0, 'rgba(47,99,255,.30)');
+        g4.addColorStop(1, 'rgba(47,99,255,0)');
+        ctx.fillStyle = g4;
+        ctx.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+
+        // 4. land dots in depth buckets
+        var buckets = [[], [], [], [], []];
+        for (var i = 0; i < dots.length; i++) {
+          var d = dots[i];
+          var x1 = d[0] * cosL - d[2] * sinL;
+          var z1 = d[0] * sinL + d[2] * cosL;
+          var y2 = d[1] * cosT - z1 * sinT;
+          var z2 = z1 * cosT + d[1] * sinT;
+          if (z2 <= 0.02) continue;
+          var b = Math.min(4, Math.floor(z2 * 5.5));
+          buckets[b].push(x1, y2, z2);
+        }
+        var baseR = Math.max(.9, 1.75 * up);
+        ctx.fillStyle = '#111111';
+        for (var bk = 0; bk < 5; bk++) {
+          var arr = buckets[bk];
+          if (!arr.length) continue;
+          ctx.globalAlpha = fade * (.22 + bk * .19);
+          ctx.beginPath();
+          for (var j = 0; j < arr.length; j += 3) {
+            var sx = cx + R * arr[j], sy = cy - R * arr[j + 1];
+            var rr = baseR * (.5 + .5 * Math.sqrt(arr[j + 2]));
+            ctx.moveTo(sx + rr, sy);
+            ctx.arc(sx, sy, rr, 0, TAU);
+          }
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // 5. rim
+        ctx.globalAlpha = fade;
+        ctx.lineWidth = Math.max(1, 1.4 * up);
+        ctx.strokeStyle = 'rgba(47,99,255,.38)';
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, TAU);
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,.9)';
+        ctx.beginPath();
+        ctx.arc(cx, cy, R - .8, -2.4, -0.3);
+        ctx.stroke();
+
+        // 6. route arcs
+        ctx.strokeStyle = 'rgba(47,99,255,.8)';
+        ctx.lineWidth = Math.max(1, 1.15 * up);
+        ctx.lineCap = 'round';
+        for (var ai = 0; ai < ARCS.length; ai++) {
+          var prog = reduce ? 1 : clamp((now - (1.0 + ai * 0.18)) / 1.1, 0, 1);
+          if (prog <= 0) continue;
+          var pts = ARCS[ai];
+          var n = Math.max(2, Math.ceil(prog * 57));
+          ctx.beginPath();
+          var pen = false;
+          for (var pi = 0; pi < n; pi++) {
+            var p = pts[pi];
+            var ax1 = p[0] * cosL - p[2] * sinL;
+            var az1 = p[0] * sinL + p[2] * cosL;
+            var ay2 = p[1] * cosT - az1 * sinT;
+            var az2 = az1 * cosT + p[1] * sinT;
+            var vis = az2 > 0 || (ax1 * ax1 + ay2 * ay2 > 1);
+            var px = cx + R * ax1, py = cy - R * ay2;
+            if (vis) { if (pen) ctx.lineTo(px, py); else { ctx.moveTo(px, py); pen = true; } }
+            else pen = false;
+          }
+          ctx.stroke();
+        }
+
+        // 7. city pins and labels
+        var ls = mport ? Math.max(9.5, 12.5 * up) : 12.5 * up;
+        ctx.font = '500 ' + ls + 'px "JetBrains Mono", ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#111111';
+        for (var ci = 0; ci < CITIES.length; ci++) {
+          var c = CITIES[ci].v;
+          var cx1 = c[0] * cosL - c[2] * sinL;
+          var cz1 = c[0] * sinL + c[2] * cosL;
+          var cy2 = c[1] * cosT - cz1 * sinT;
+          var cz2 = cz1 * cosT + c[1] * sinT;
+          if (cz2 <= 0.02) continue;
+          var ent = reduce ? 1 : clamp((now - (0.8 + ci * 0.16)) / 0.6, 0, 1);
+          if (ent <= 0) continue;
+          var a = clamp(cz2 * 5, 0, 1) * ent;
+          if (a <= 0) continue;
+          var psx = cx + R * cx1, psy = cy - R * cy2;
+          var pr = Math.max(3, 4.6 * up);
+          ctx.globalAlpha = fade * a;
+          ctx.beginPath();
+          ctx.arc(psx, psy, pr, 0, TAU);
+          ctx.fillStyle = '#2f63ff';
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = '#ffffff';
+          ctx.stroke();
+          ctx.fillText(CITIES[ci].name, psx, psy - pr - .55 * ls);
+        }
+        ctx.restore();
+        ctx.globalAlpha = 1;
+      }
+
+      /* ---------- hero / glow ---------- */
+      function updateHeroGlow(sy) {
+        var e = (wrapHpx - sy) / vh - 0.47;
+
+        var drawn = e > 0.12 ? e : -0.03 + 0.15 * Math.exp((e - 0.12) / 0.15);
+        var go = 1 - easeInOutQuad(clamp((-0.12 - e) / 0.4, 0, 1));
+        if (go < .002 || e > 1.04) {
+          hz.style.display = 'none';
+        } else {
+          var Rx = Math.max(.75 * vw, .9 * vh), Ry = .72 * vh;
+          var cyg = drawn * vh - Ry;
+          hz.style.display = 'block';
+          hz.style.opacity = go;
+          hz.style.background =
+            'radial-gradient(' + Rx + 'px ' + Ry + 'px at 50% ' + cyg + 'px,' +
+            ' rgba(255,255,255,0) 0px,' +
+            ' rgba(238,242,255,0) ' + .985 * Rx + 'px,' +
+            ' rgba(214,224,255,.6) ' + Rx + 'px,' +
+            ' #9fb2ff ' + 1.06 * Rx + 'px,' +
+            ' #5a80ff ' + 1.14 * Rx + 'px,' +
+            ' #2f63ff ' + 1.236 * Rx + 'px,' +
+            ' #5a80ff ' + 1.32 * Rx + 'px,' +
+            ' #a9bcff ' + 1.42 * Rx + 'px,' +
+            ' #dfe6ff ' + 1.53 * Rx + 'px,' +
+            ' #ffffff ' + 1.65 * Rx + 'px)';
+        }
+
+        var k = clamp((0.95 - e) / 0.42, 0, 1);
+        if (k <= 0) {
+          copy.style.opacity = '';
+          copy.style.transform = '';
+          for (var li = 0; li < hlines.length; li++) {
+            hlines[li].style.transform = '';
+            hlines[li].style.textShadow = '';
+            hlines[li].style.clipPath = '';
+          }
+        } else {
+          copy.style.opacity = (1 - k);
+          copy.style.transform = 'translateY(' + (-5 * k) + 'vh)';
+          for (var i2 = 0; i2 < hlines.length; i2++) {
+            var ln = hlines[i2];
+            if (!heroLoaded) break;
+            if (k >= 1) {
+              ln.style.clipPath = 'inset(0 100% 0 0)';
+              ln.style.transform = '';
+              ln.style.textShadow = '';
+            } else {
+              var j = ((Math.floor(k * 16) * 9301 + 49297) % 233280) / 233280 - .5;
+              var o = ((i2 % 2) ? -j : j) * 0.09;
+              ln.style.transform = 'translateX(' + o + 'em)';
+              ln.style.textShadow =
+                (-1.6 * o) + 'em 0 0 rgba(47,99,255,' + (.7 * k + .15) + '),' +
+                ' ' + (.8 * o) + 'em 0 0 rgba(17,17,17,.25)';
+              ln.style.clipPath = 'inset(0 ' + (k * k * 100) + '% 0 0)';
+            }
+          }
+        }
+
+        var no = 1 - clamp((0.85 - e) / 0.4, 0, 1);
+        logo.style.opacity = no;
+        vnav.style.opacity = no;
+
+        canvas.style.opacity = .45 + .55 * clamp(e / 0.7, 0, 1);
+        globeOn = e >= -0.1;
+        if (stickyMode) hero.style.visibility = e < -0.06 ? 'hidden' : '';
+        else hero.style.visibility = '';
+      }
+
+      /* ---------- services scene ---------- */
+      var clipCur = 0, clipTarget = 0, speed = 0, lastY = 0, lastT = 0;
+      video.addEventListener('seeked', function () {
+        if (!video.seeking && Math.abs(clipTarget - video.currentTime) > 1 / 60) {
+          try { video.currentTime = clipCur; } catch (e) {}
+        }
+      });
+
+      function updateServices(sy, nowMs) {
+        if (Avh > 0) {
+          var q = clamp((sy - trackTop) / Avh, 0, 1);
+          var dur = video.duration;
+          if (dur) {
+            clipTarget = q * (dur - 1 / 48);
+            if (!video.seeking && Math.abs(video.currentTime - clipCur) > 1 / 60) {
+              try { video.currentTime = clipCur; } catch (e2) {}
+            }
+          }
+          clipCur += (clipTarget - clipCur) * 0.2;
+          scene.classList.toggle('settled', q >= 0.94);
+
+          var r = clamp((sy - trackTop - Avh) / Bvh, 0, 1);
+          strip.style.transform = 'translateX(' + (vw - r * (stripW + 0.45 * vw)) + 'px)';
+          giantEl.style.transform = 'translateX(' + (vw - r * (giantW + vw)) + 'px)';
+
+          for (var i = 0; i < cards.length; i++) {
+            var left = cards[i].getBoundingClientRect().left;
+            var s = clamp((0.98 - left / vw) / 0.3, -0.4, 1.6);
+            cards[i].style.setProperty('--cs', (s * 100).toFixed(2) + '%');
+          }
+        }
+        if (!rec) {
+          var dt = (nowMs - lastT) / 1000;
+          var inst = dt > 0 ? Math.abs(sy - lastY) / dt / 32 : 0;
+          speed += (inst - speed) * 0.1;
+        }
+        readout.textContent = ('0' + Math.min(99, Math.round(speed))).slice(-2) + ' KM/H';
+      }
+
+      /* ---------- animations ---------- */
+      var glitchKf = [
+        { opacity: 0, clipPath: 'inset(0 100% 0 0)', transform: 'translateX(-.05em)', textShadow: '-.12em 0 0 rgba(47,99,255,.8), .07em 0 0 rgba(17,17,17,.25)', offset: 0 },
+        { opacity: 1, clipPath: 'inset(0 38% 0 0)', transform: 'translateX(.035em)', textShadow: '.09em 0 0 rgba(47,99,255,.65), -.05em 0 0 rgba(17,17,17,.3)', offset: .30 },
+        { opacity: .8, clipPath: 'inset(0)', transform: 'translateX(-.018em)', textShadow: '-.045em 0 0 rgba(47,99,255,.55), .025em 0 0 rgba(17,17,17,.2)', offset: .55 },
+        { opacity: 1, clipPath: 'inset(0)', transform: 'translateX(.008em)', textShadow: '.015em 0 0 rgba(47,99,255,.35)', offset: .78 },
+        { opacity: 1, clipPath: 'inset(0)', transform: 'none', textShadow: 'none', offset: 1 }
+      ];
+      function glitch(el, delay, onend) {
+        var a = el.animate(glitchKf, { duration: 900, delay: delay || 0, easing: 'steps(14, end)', fill: 'backwards' });
+        a.onfinish = function () { el.classList.remove('ent'); if (onend) onend(); };
+      }
+      function fadeUp(el, dy, dur, delay) {
+        var a = el.animate(
+          [{ opacity: 0, transform: 'translateY(' + dy + 'px)' }, { opacity: 1, transform: 'none' }],
+          { duration: dur, delay: delay || 0, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+        a.onfinish = function () { el.classList.remove('ent'); };
+      }
+
+      function zeroForm(el) {
+        var target = parseFloat(el.dataset.count);
+        var dec = +(el.dataset.dec || 0);
+        var suf = el.dataset.suffix || '';
+        var s = dec ? (0).toFixed(dec) : '0';
+        return s + suf;
+      }
+      function fmtNum(el, v) {
+        var dec = +(el.dataset.dec || 0);
+        var suf = el.dataset.suffix || '';
+        var s = dec ? v.toFixed(dec) : String(Math.round(v));
+        if (el.dataset.thin) {
+          var parts = s.split('.');
+          s = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009') + (parts[1] ? '.' + parts[1] : '');
+        }
+        return s + suf;
+      }
+      function countUp(el) {
+        var target = parseFloat(el.dataset.count);
+        if (isNaN(target)) return;
+        var t0 = performance.now();
+        (function step() {
+          var k = Math.min(1, (performance.now() - t0) / 1600);
+          el.textContent = fmtNum(el, target * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) requestAnimationFrame(step);
+        })();
+      }
+
+      /* ---------- stats reveals ---------- */
+      var navLinks = Array.prototype.slice.call(vnav.querySelectorAll('a'));
+      function heroEntrance() {
+        if (reduce) {
+          doc.querySelectorAll('.ent').forEach(function (el) { el.classList.remove('ent'); });
+          heroLoaded = true;
+          return;
+        }
+        fadeUp(logo, 8, 700, 0);
+        fadeUp(navLinks[0], 8, 700, 70);
+        fadeUp(navLinks[1], 8, 700, 140);
+        fadeUp(document.querySelector('.ov'), 10, 700, 150);
+        glitch(hlines[0], 260);
+        glitch(hlines[1], 390);
+        glitch(hlines[2], 520, function () { heroLoaded = true; });
+        fadeUp(document.querySelector('.lede'), 14, 800, 900);
+        fadeUp(document.getElementById('btns'), 14, 800, 1040);
+        setTimeout(function () { heroLoaded = true; }, 2600);
+      }
+      setTimeout(function () { doc.classList.add('anim-done'); }, 4000);
+
+      function statReveal(li) {
+        var n = li.querySelector('.n');
+        li.classList.remove('ent');
+        li.classList.add('on');
+        if (reduce) return;
+        li.animate(
+          [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 700, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+        glitch(n, 60);
+        if (n.dataset.count) setTimeout(function () { countUp(n); }, 60);
+      }
+      function photoReveal() {
+        ph.classList.remove('ent');
+        var img = ph.querySelector('i');
+        if (reduce) { intro.classList.remove('ent'); return; }
+        ph.animate(
+          [{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }],
+          { duration: 1100, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'both' });
+        img.animate(
+          [{ transform: 'scale(1.12)' }, { transform: 'scale(1)' }],
+          { duration: 1600, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' });
+        var a = intro.animate(
+          [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 900, delay: 250, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both' });
+        a.onfinish = function () { intro.classList.remove('ent'); };
+      }
+      function headlineReveal() {
+        if (reduce) { bigLines.forEach(function (l) { l.classList.remove('ent'); }); return; }
+        bigLines.forEach(function (l, i) { glitch(l, i * 130); });
+      }
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var t = en.target;
+          io.unobserve(t);
+          if (t === ph) photoReveal();
+          else if (t === document.getElementById('big')) headlineReveal();
+          else if (t.tagName === 'LI') statReveal(t);
+        });
+      }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
+
+      function setupIO() {
+        io.observe(ph);
+        io.observe(document.getElementById('big'));
+        numsLis.forEach(function (li) { io.observe(li); });
+        if (reduce) {
+          numsLis.forEach(function (li) {
+            li.classList.remove('ent');
+            li.classList.add('on');
+            var n = li.querySelector('.n');
+            n.classList.remove('ent');
+            if (n.dataset.count) n.textContent = fmtNum(n, parseFloat(n.dataset.count));
+          });
+          ph.classList.remove('ent');
+          intro.classList.remove('ent');
+          bigLines.forEach(function (l) { l.classList.remove('ent'); });
+        } else {
+          numsLis.forEach(function (li) {
+            var n = li.querySelector('.n');
+            if (n.dataset.count) n.textContent = zeroForm(n);
+          });
+        }
+      }
+
+      /* ---------- main loop ---------- */
+      function frame() {
+        var nowMs = performance.now();
+        var sy = window.scrollY;
+        updateHeroGlow(sy);
+        updateServices(sy, nowMs);
+        if (globeOn) drawGlobe(nowMs);
+        lastY = sy; lastT = nowMs;
+        requestAnimationFrame(frame);
+      }
+
+      /* ---------- recorder mode ---------- */
+      function setupRec() {
+        var ease = bez(0.4, 0.05, 0.55, 0.95);
+        var start = performance.now();
+        var lastYr = 0;
+        window.__recTime = function () {
+          var t = (performance.now() - start) / 1000;
+          var p;
+          if (t <= 0.44) p = 0;
+          else if (t >= 10.56) p = 1;
+          else p = ease((t - 0.44) / (10.56 - 0.44));
+          var maxS = Math.max(0, trackTop + track.offsetHeight - vh);
+          var y = p * maxS;
+          var dy = Math.abs(y - lastYr);
+          lastYr = y;
+          window.scrollTo(0, y);
+          speed = Math.min(99, dy * 60 / 32);
+          var nowMs = performance.now();
+          updateHeroGlow(y);
+          updateServices(y, nowMs);
+          drawGlobe(nowMs);
+          return clipTarget;
+        };
+      }
+
+      /* ---------- init ---------- */
+      measure();
+      heroEntrance();
+      setupIO();
+      if (rec) setupRec();
+      else requestAnimationFrame(frame);
+
+      window.addEventListener('resize', function () { measure(); updateHeroGlow(window.scrollY); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); });
+      window.addEventListener('load', function () { measure(); });
+    })();
+    </script>
+  </body>
+</html>
