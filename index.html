@@ -48,6 +48,7 @@
         --u: 1;
         --bandline: 100vh;
         --edge-px: 100vh;
+        --sox: 0px;
       }
 
       * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -201,7 +202,7 @@
       }
       .ph {
         position: absolute;
-        left: calc(64 * var(--us));
+        left: calc(64 * var(--us) + var(--sox));
         top: calc(93 * var(--us));
         width: calc(440 * var(--us));
         height: calc(236 * var(--us));
@@ -217,7 +218,7 @@
       }
       .big {
         position: absolute;
-        left: calc(64 * var(--us));
+        left: calc(64 * var(--us) + var(--sox));
         top: calc(383 * var(--us));
         font-family: 'Anton', Impact, sans-serif;
         font-weight: 400;
@@ -230,7 +231,7 @@
       .big .ln { display: block; white-space: nowrap; }
       .intro {
         position: absolute;
-        left: calc(594 * var(--us));
+        left: calc(594 * var(--us) + var(--sox));
         top: calc(117 * var(--us));
         width: calc(440 * var(--us));
         font-size: max(17.9 * var(--us), 12.5px);
@@ -253,7 +254,7 @@
       .ilinks a:hover { color: var(--cobalt); }
       .nums {
         position: absolute;
-        left: calc(993 * var(--us));
+        left: calc(993 * var(--us) + var(--sox));
         top: calc(371 * var(--us));
         width: calc(384 * var(--us));
       }
@@ -802,11 +803,19 @@
         uv = Math.max(vw / 1440, vh / 900);
         us = vw / 1440;
         u = mhp ? (mland ? vh / 430 : Math.min(vw / 430, 1.4)) : Math.min(vw / 1440, vh / 960);
+        // cap the design scale so big monitors get a centred composition
+        // instead of edge-stretched content
+        uc = Math.min(uc, 1.2);
+        uv = Math.min(uv, 4 / 3);
+        us = Math.min(us, 1.2);
+        u = Math.min(u, 1.2);
+        var sox = Math.max(0, (vw - 1440 * us) / 2);
         var st = doc.style;
         st.setProperty('--uc', uc);
         st.setProperty('--uv', uv);
         st.setProperty('--us', us);
         st.setProperty('--u', u);
+        st.setProperty('--sox', sox + 'px');
 
         if (mland) {
           var cb = copy.getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
@@ -816,8 +825,13 @@
         }
         heroH = hero.offsetHeight;
 
-        if (!mport) hf.style.top = Math.max(0, (heroH - 900 * uc) / 2) + 'px';
-        else hf.style.top = '';
+        if (!mport) {
+          hf.style.top = Math.max(0, (heroH - 900 * uc) / 2) + 'px';
+          hf.style.left = Math.max(0, (vw - 1440 * uc) / 2) + 'px';
+        } else {
+          hf.style.top = '';
+          hf.style.left = '';
+        }
 
         wrapHpx = stickyMode ? 1.65 * vh : Math.max(1.65 * vh, heroH + 0.12 * vh);
         hwrap.style.height = Math.round(wrapHpx) + 'px';
@@ -862,7 +876,7 @@
         var now = (nowMs - T0) / 1000;
         var up = mport ? 1.25 * vw / 800 : uv;
         var fx = vw - 1440 * up;
-        var fy = mport ? (16 - 130 * up) : Math.min(0, (heroH - 900 * up) / 2);
+        var fy = mport ? (16 - 130 * up) : (heroH - 900 * up) / 2;
         var cx = fx + 1166 * up, cy = fy + 530 * up, R = 400 * up;
         var fade = reduce ? 1 : 1 - Math.pow(1 - clamp(now / 1.1, 0, 1), 3);
         var viewLon = reduce ? -10 * RAD : (-10 - now * 2.4) * RAD;
